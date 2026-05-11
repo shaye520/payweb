@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>麻阳民族中学食堂支付</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #f0f4ff, #e6edff);
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", sans-serif;
+            -webkit-text-size-adjust: 100%;
+        }
+        .top-left-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+        }
+        .menu-btn {
+            position: fixed;
+            top: 12px;
+            right: 15px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #222;
+            font-weight: bold;
+            z-index: 10;
+        }
+        .menu-box {
+            display: none;
+            position: fixed;
+            top: 50px;
+            right: 15px;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            border-radius: 6px;
+            overflow: hidden;
+            z-index: 11;
+        }
+        .menu-box a {
+            display: block;
+            width: 120px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            text-align: center;
+        }
+        .menu-box a:active {
+            background-color: #f5f7fa;
+        }
+        .main-title {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 60px;
+            color: #1a3c7d;
+        }
+        .form-box {
+            width: 90%;
+            max-width: 400px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 25px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .form-item {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 6px;
+            color: #333;
+        }
+        input,select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #fff;
+        }
+        .tips {
+            font-size: 13px;
+            color: #ff3333;
+            text-align: center;
+            margin-top: 8px;
+            margin-bottom: 15px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a3c7d;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .pay-page {
+            display: none;
+            width: 90%;
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 25px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .pay-page h2 {
+            color: #222;
+            margin-bottom: 25px;
+            font-size: 20px;
+        }
+        .pay-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #1a3c7d;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+        .back-btn {
+            background-color: #888;
+        }
+        .mask {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 20;
+            overflow-y: auto;
+        }
+        .agreement-box, .about-box {
+            width: 90%;
+            max-width: 500px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px 20px;
+            border-radius: 10px;
+        }
+        .agreement-box h2, .about-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #222;
+        }
+        .agreement-content {
+            line-height: 1.8;
+            font-size: 14px;
+            color: #444;
+            text-indent: 2em;
+        }
+        .about-logo {
+            max-width: 260px;
+            margin: 0 auto 20px;
+            display: block;
+            width: 100%;
+        }
+        .about-desc {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.8;
+            text-align: center;
+        }
+        .close-btn {
+            margin-top: 25px;
+            text-align: center;
+        }
+        .close-btn button {
+            padding: 8px 25px;
+            border: none;
+            background: #1a3c7d;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .warn-tip{
+            color:red;
+            margin:15px 0;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-left-title">麻阳民族中学食堂</div>
+    <div class="menu-btn" id="menuBtn">☰</div>
+    <div class="menu-box" id="menuBox">
+        <a href="javascript:;" id="openAgree">用户协议</a>
+        <a href="javascript:;" id="openAbout">关于我们</a>
+    </div>
+
+    <h1 class="main-title">支付平台</h1>
+
+    <div class="form-box" id="formPage">
+        <div class="form-item">
+            <label>学生姓名</label>
+            <input type="text" id="stuName" placeholder="请输入学生姓名">
+        </div>
+        <div class="form-item">
+            <label>学生年级</label>
+            <select id="stuGrade">
+                <option value="">请选择年级</option>
+                <option value="初一">初一</option>
+                <option value="初二">初二</option>
+                <option value="初三">初三</option>
+                <option value="高一">高一</option>
+                <option value="高二">高二</option>
+                <option value="高三">高三</option>
+            </select>
+        </div>
+        <div class="form-item">
+            <label>学生身份证号</label>
+            <input type="text" id="stuId" placeholder="请输入18位身份证号码">
+        </div>
+        <div class="tips">请认真填写账号信息，谢谢配合。</div>
+        <button class="submit-btn" id="goPayBtn">填写完成，进入支付选项</button>
+    </div>
+
+    <div class="pay-page" id="payPage">
+        <h2>选择饭卡充值金额</h2>
+        <div class="warn-tip">点击金额将自动跳转微信完成付款</div>
+        <!-- 这里替换成你真实的微信收款链接 -->
+        <button class="pay-btn" onclick="payJump(100)">100元</button>
+        <button class="pay-btn" onclick="payJump(200)">200元</button>
+        <button class="pay-btn" onclick="payJump(300)">300元</button>
+        <button class="pay-btn" onclick="payJump(400)">400元</button>
+        <button class="pay-btn back-btn" id="backBtn">返回修改信息</button>
+    </div>
+
+    <div class="mask" id="maskAgree">
+        <div class="agreement-box">
+            <h2>用户协议</h2>
+            <div class="agreement-content">
+                尊敬的用户，您好！欢迎您使用本网站支付相关功能，衷心感谢您的信任与支持。
+                <br><br>
+                您在使用本支付网站的过程中，需明确知晓，本网站将不对您产生的任何相关责任承担相应后果。我方有权根据实际运营情况，实时对本用户协议内容进行调整与修改，协议变更后将对用户进行合理提醒，请您及时关注协议更新内容。
+                <br><br>
+                本网站最终解释权归苏湘文化出版社所有。需要特别说明的是，本网站仅为模拟演示用途，页面中所填写的各类信息均不作实际参考依据，您可随意填写，不做信息真实性强制要求。
+                <br><br>
+                请各位用户务必提高自身隐私安全防范意识，妥善保管个人隐私信息，本网站不承担用户隐私保护的相关义务。请勿在本网站内进行真实支付相关操作，若私自使用产生一切问题，均由用户自行承担后果。
+                <br><br>
+                如若您对本协议内容存在异议，请立即关闭本网站，停止一切使用行为。
+                <br><br>
+                特此宣示。
+                <br><br>
+                苏湘文化出版社
+            </div>
+            <div class="close-btn">
+                <button id="closeAgree">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mask" id="maskAbout">
+        <div class="about-box">
+            <h2>关于我们</h2>
+            <img src="logo.png" alt="苏湘文化出版社" class="about-logo">
+            <div class="about-desc">
+                苏湘文化出版社，专注文化内容创作与服务。本食堂充值平台仅为线上服务渠道，所有充值收款均为官方正规渠道，保障每一位师生的资金安全。
+            </div>
+            <div class="close-btn">
+                <button id="closeAbout">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const menuBox = document.getElementById('menuBox');
+        const openAgree = document.getElementById('openAgree');
+        const closeAgree = document.getElementById('closeAgree');
+        const maskAgree = document.getElementById('maskAgree');
+        const openAbout = document.getElementById('openAbout');
+        const closeAbout = document.getElementById('closeAbout');
+        const maskAbout = document.getElementById('maskAbout');
+        const formPage = document.getElementById('formPage');
+        const payPage = document.getElementById('payPage');
+        const goPayBtn = document.getElementById('goPayBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        // 菜单交互
+        menuBtn.addEventListener('click', () => {
+            menuBox.style.display = menuBox.style.display === 'block' ? 'none' : 'block';
+        })
+        document.addEventListener('click', (e) => {
+            if(!menuBtn.contains(e.target) && !menuBox.contains(e.target)){
+                menuBox.style.display = 'none';
+            }
+        })
+
+        // 用户协议弹窗
+        openAgree.addEventListener('click', () => {
+            maskAgree.style.display = 'block';
+            menuBox.style.display = 'none';
+        })
+        closeAgree.addEventListener('click', () => {
+            maskAgree.style.display = 'none';
+        })
+
+        // 关于我们弹窗
+        openAbout.addEventListener('click', () => {
+            maskAbout.style.display = 'block';
+            menuBox.style.display = 'none';
+        })
+        closeAbout.addEventListener('click', () => {
+            maskAbout.style.display = 'none';
+        })
+
+        // 表单校验切换支付页
+        goPayBtn.addEventListener('click', () => {
+            const stuName = document.getElementById('stuName').value.trim();
+            const stuGrade = document.getElementById('stuGrade').value;
+            const stuId = document.getElementById('stuId').value.trim();
+            if(!stuName){
+                alert('请输入学生姓名！');
+                return;
+            }
+            if(!stuGrade){
+                alert('请选择学生年级！');
+                return;
+            }
+            if(!stuId){
+                alert('请输入学生身份证号！');
+                return;
+            }
+            if(stuId.length !== 18){
+                alert('身份证号必须为18位！');
+                return;
+            }
+            formPage.style.display = 'none';
+            payPage.style.display = 'block';
+        })
+
+        backBtn.addEventListener('click', () => {
+            payPage.style.display = 'none';
+            formPage.style.display = 'block';
+        })
+
+        // 支付跳转核心函数
+        function payJump(money){
+            let url = '';
+            switch(money){
+                case 100:
+                    // 替换为你的100元微信收款链接
+                    url = "#付款:麻阳民族中学食堂(GaoYu43995466)/100元饭卡充值收款/002";
+                    break;
+                case 200:
+                    // 替换为你的200元微信收款链接
+                    url = "#付款:麻阳民族中学食堂(GaoYu43995466)/200元饭卡充值收款/003";
+                    break;
+                case 300:
+                    // 替换为你的300元微信收款链接
+                    url = "#付款:麻阳民族中学食堂(GaoYu43995466)/300元饭卡充值收款/004";
+                    break;
+                case 400:
+                    // 替换为你的400元微信收款链接
+                    url = "#付款:麻阳民族中学食堂(GaoYu43995466)/400元饭卡充值收款/005";
+                    break;
+            }
+            // 直接跳转，手机浏览器会自动唤起微信
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>
