@@ -153,7 +153,7 @@
             z-index: 20;
             overflow-y: auto;
         }
-        .agreement-box, .about-box {
+        .agreement-box, .about-box, .qr-box {
             width: 90%;
             max-width: 500px;
             margin: 50px auto;
@@ -161,7 +161,7 @@
             padding: 25px 20px;
             border-radius: 10px;
         }
-        .agreement-box h2, .about-box h2 {
+        .agreement-box h2, .about-box h2, .qr-box h2 {
             text-align: center;
             margin-bottom: 20px;
             color: #222;
@@ -200,6 +200,13 @@
             color:red;
             margin:15px 0;
             font-size:14px;
+        }
+        .qr-img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 8px;
+            margin: 0 auto;
+            display: block;
         }
     </style>
 </head>
@@ -240,13 +247,23 @@
 
     <div class="pay-page" id="payPage">
         <h2>选择饭卡充值金额</h2>
-        <div class="warn-tip">点击金额将自动跳转微信完成付款</div>
-        <!-- 这里替换成你真实的微信收款链接 -->
-        <button class="pay-btn" onclick="payJump(100)">100元</button>
-        <button class="pay-btn" onclick="payJump(200)">200元</button>
-        <button class="pay-btn" onclick="payJump(300)">300元</button>
-        <button class="pay-btn" onclick="payJump(400)">400元</button>
+        <div class="warn-tip">点击金额将弹出对应收款码，长按识别付款</div>
+        <button class="pay-btn" onclick="showQR(100)">100元</button>
+        <button class="pay-btn" onclick="showQR(200)">200元</button>
+        <button class="pay-btn" onclick="showQR(300)">300元</button>
+        <button class="pay-btn" onclick="showQR(400)">400元</button>
         <button class="pay-btn back-btn" id="backBtn">返回修改信息</button>
+    </div>
+
+    <!-- 二维码弹窗 -->
+    <div class="mask" id="maskQR">
+        <div class="qr-box">
+            <h2 id="qrTitle">饭卡充值收款码</h2>
+            <img src="" id="qrImage" class="qr-img" alt="收款码">
+            <div class="close-btn">
+                <button id="closeQR">关闭</button>
+            </div>
+        </div>
     </div>
 
     <div class="mask" id="maskAgree">
@@ -299,6 +316,10 @@
         const payPage = document.getElementById('payPage');
         const goPayBtn = document.getElementById('goPayBtn');
         const backBtn = document.getElementById('backBtn');
+        const maskQR = document.getElementById('maskQR');
+        const closeQR = document.getElementById('closeQR');
+        const qrImage = document.getElementById('qrImage');
+        const qrTitle = document.getElementById('qrTitle');
 
         // 菜单交互
         menuBtn.addEventListener('click', () => {
@@ -358,30 +379,38 @@
             formPage.style.display = 'block';
         })
 
-        // 支付跳转核心函数
-        function payJump(money){
-            let url = '';
+        // 展示对应二维码
+        function showQR(money){
+            let imgSrc = '';
+            let title = '';
             switch(money){
                 case 100:
-                    // 替换为你的100元微信收款链接
-                    url = "#付款:麻阳民族中学食堂(GaoYu43995466)/100元饭卡充值收款/002";
+                    imgSrc = "100.jpg";
+                    title = "100元饭卡充值收款码";
                     break;
                 case 200:
-                    // 替换为你的200元微信收款链接
-                    url = "#付款:麻阳民族中学食堂(GaoYu43995466)/200元饭卡充值收款/003";
+                    imgSrc = "200.jpg";
+                    title = "200元饭卡充值收款码";
                     break;
                 case 300:
-                    // 替换为你的300元微信收款链接
-                    url = "#付款:麻阳民族中学食堂(GaoYu43995466)/300元饭卡充值收款/004";
+                    imgSrc = "300.jpg";
+                    title = "300元饭卡充值收款码";
                     break;
                 case 400:
-                    // 替换为你的400元微信收款链接
-                    url = "#付款:麻阳民族中学食堂(GaoYu43995466)/400元饭卡充值收款/005";
+                    imgSrc = "400.jpg";
+                    title = "400元饭卡充值收款码";
                     break;
             }
-            // 直接跳转，手机浏览器会自动唤起微信
-            window.location.href = url;
+            qrTitle.innerText = title;
+            qrImage.src = imgSrc;
+            maskQR.style.display = 'block';
         }
+
+        // 关闭二维码后弹出提示
+        closeQR.addEventListener('click', () => {
+            maskQR.style.display = 'none';
+            alert("交易已完成，请在微信支付记录中查看，若中断交易（未支付）将不记录于后台。");
+        })
     </script>
 </body>
 </html>
